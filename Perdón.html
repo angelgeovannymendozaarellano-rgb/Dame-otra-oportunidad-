@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Libni</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            /* Fondo negro con patrón de nubes Akatsuki sutil */
+            background-color: #050505;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="150" height="100" viewBox="0 0 150 100"><path d="M115,40 C125,40 135,45 140,55 C145,65 140,75 130,80 C120,85 105,80 95,75 C85,70 75,75 70,85 C65,95 50,100 35,95 C20,90 10,80 15,65 C20,50 35,45 45,50 C55,55 65,50 70,40 C75,30 90,20 105,25 C115,30 110,40 115,40 Z" fill="%232a0000" opacity="0.4"/></svg>');
+            background-repeat: repeat;
+            background-size: 150px 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Georgia', serif;
+            perspective: 1000px;
+        }
+
+        #main-container {
+            position: relative;
+            transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            z-index: 10; /* Asegura que el sobre esté sobre las nubes */
+        }
+
+        #main-container.zoom {
+            transform: translateZ(450px) translateY(-20px);
+        }
+
+        .envelope {
+            width: 320px;
+            height: 200px;
+            background: linear-gradient(135deg, #4b0082, #2e004f);
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+            border-radius: 4px;
+            transform-style: preserve-3d;
+            transition: transform 0.3s;
+        }
+
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: 
+                linear-gradient(to top right, transparent 49%, rgba(0,0,0,0.2) 50%) no-repeat,
+                linear-gradient(to top left, transparent 49%, rgba(0,0,0,0.2) 50%) no-repeat;
+            background-size: 50% 100%;
+            background-position: left, right;
+            z-index: 4;
+            transform: translateZ(1px);
+            border-radius: 4px;
+        }
+
+        .flap {
+            position: absolute;
+            top: 0; left: 0;
+            width: 0; height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 110px solid #5a009d;
+            transform-origin: top;
+            transition: transform 0.6s ease-in-out;
+            z-index: 5;
+            transform: translateZ(2px);
+        }
+
+        .envelope.open .flap {
+            transform: rotateX(180deg) translateZ(2px);
+        }
+
+        .letter {
+            position: absolute;
+            bottom: 5px;
+            left: 15px;
+            width: 290px;
+            height: 175px;
+            background-color: #fff;
+            padding: 20px;
+            box-sizing: border-box;
+            transform: translateZ(0px) translateY(0px); 
+            transition: transform 0.8s ease-in-out, opacity 0.4s;
+            opacity: 0;
+            z-index: 1;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .envelope.open .letter {
+            opacity: 1;
+            transform: translateZ(5px) translateY(-140px); 
+        }
+
+        .letter h1 { font-size: 20px; color: #333; margin: 0 0 10px 0; border-bottom: 1px solid #eee; }
+        .letter p { font-size: 14px; color: #555; line-height: 1.4; margin: 5px 0; }
+
+        .seal {
+            position: absolute;
+            top: 85px; left: 140px;
+            width: 40px; height: 40px;
+            background: radial-gradient(#800000, #4a0000);
+            border-radius: 50%;
+            z-index: 6;
+            transform: translateZ(3px);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+            transition: opacity 0.3s;
+        }
+
+        .envelope.open .seal { opacity: 0; pointer-events: none; }
+
+    </style>
+</head>
+<body>
+
+    <div id="main-container">
+        <div class="envelope" id="envelope" onclick="toggleLetter()">
+            <div class="flap"></div>
+            <div class="seal"></div>
+            
+            <div class="letter" style="overflow-y: auto; text-align: justify; padding: 15px;">
+    <h1 style="font-size: 18px; margin-bottom: 8px;">Libni<3</h1>
+    
+    <p style="font-size: 12.5px; line-height: 1.3; margin: 4px 0;">
+        Mira Libni, si hago esto es porque no quiero que esto llegue a su fin. Créeme que te sigo amando como al inicio.
+    </p>
+    <p style="font-size: 12.5px; line-height: 1.3; margin: 4px 0;">
+        La verdad no sé qué te pasa, no sé por qué nunca me dices lo que tienes. Si estás conociendo a alguien o si ya estás con alguien más, me lo puedes decir con confianza; no me meteré en tus asuntos.
+    </p>
+    <p style="font-size: 12.5px; line-height: 1.3; margin: 4px 0;">
+        Pero sí quiero que esto no termine. Te amo como no tienes idea y me rehúso a soltarte. Dame otra oportunidad, te lo ruego. Una oportunidad para demostrarte que voy a cambiar para estar a tu lado.
+    </p>
+    <p style="font-size: 12.5px; line-height: 1.3; margin: 4px 0;">
+        Solo una más, Libni, y créeme que no te vas a arrepentir. Te lo juro, solo confía en mí... esta vez te pido que confíes en ese ángel que está enamorado de ti. Por favor te lo pido con el corazon en la mano :( lo harias por este loco.
+    </p>
+    
+    <p style="color: #4b0082; font-size: 18px; margin-top: 10px; text-align: center;">❤</p>
+        </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleLetter() {
+            const envelope = document.getElementById('envelope');
+            const container = document.getElementById('main-container');
+
+            if (!envelope.classList.contains('open')) {
+                // ABRIR
+                envelope.classList.add('open');
+                setTimeout(() => {
+                    container.classList.add('zoom');
+                }, 600);
+            } else {
+                // CERRAR
+                container.classList.remove('zoom');
+                setTimeout(() => {
+                    envelope.classList.remove('open');
+                }, 400); 
+            }
+        }
+    </script>
+</body>
+</html>
